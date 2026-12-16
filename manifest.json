@@ -1,0 +1,210 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json#",
+    "manifestVersion":  "devPreview",
+    "version":  "1.0.0",
+    "id":  "39ee58b3-ea3f-4f1b-ba5c-482b70f89aad",
+    "localizationInfo":  {
+                             "defaultLanguageTag":  "en-us"
+                         },
+    "developer":  {
+                      "name":  "Baker Tilly (Qatar)",
+                      "websiteUrl":  "https://www.bakertilly.qa",
+                      "privacyUrl":  "https://www.bakertilly.qa",
+                      "termsOfUseUrl":  "https://www.bakertilly.qa"
+                  },
+    "name":  {
+                 "short":  "BTQ Email Signature",
+                 "full":  "Baker Tilly Qatar Email Signature Automation"
+             },
+    "description":  {
+                        "short":  "Automated corporate email signatures for Baker Tilly Qatar.",
+                        "full":  "Automatically inserts standardized Baker Tilly Qatar email signatures using employee profile information from Microsoft Entra ID."
+                    },
+    "icons":  {
+                  "outline":  "assets/outline.png",
+                  "color":  "assets/color.png"
+              },
+    "accentColor":  "#230201",
+    "validDomains":  [
+                         "muhaiz.github.io"
+                     ],
+    "showLoadingIndicator":  false,
+    "isFullScreen":  false,
+    "defaultBlockUntilAdminAction":  false,
+    "authorization":  {
+                          "permissions":  {
+                                              "resourceSpecific":  [
+                                                                       {
+                                                                           "name":  "Mailbox.ReadWrite.User",
+                                                                           "type":  "Delegated"
+                                                                       }
+                                                                   ]
+                                          }
+                      },
+    "extensions":  [
+                       {
+                           "requirements":  {
+                                                "capabilities":  [
+                                                                     {
+                                                                         "name":  "Mailbox",
+                                                                         "minVersion":  "1.10"
+                                                                     }
+                                                                 ],
+                                                "scopes":  [
+                                                               "mail"
+                                                           ]
+                                            },
+                           "runtimes":  [
+                                            {
+                                                "requirements":  {
+                                                                     "capabilities":  [
+                                                                                          {
+                                                                                              "name":  "Mailbox",
+                                                                                              "minVersion":  "1.10"
+                                                                                          }
+                                                                                      ],
+                                                                     "formFactors":  [
+                                                                                         "desktop"
+                                                                                     ]
+                                                                 },
+                                                "id":  "runtime_1",
+                                                "type":  "general",
+                                                "code":  {
+                                                             "page":  "https://muhaiz.github.io/BTQ-Signature/commands.html",
+                                                             "script":  "https://muhaiz.github.io/BTQ-Signature/launchevent.js"
+                                                         },
+                                                "lifetime":  "short",
+                                                "actions":  [
+                                                                {
+                                                                    "id":  "onNewMessageComposeHandler",
+                                                                    "type":  "executeFunction"
+                                                                }
+                                                            ]
+                                            },
+                                            {
+                                                "requirements":  {
+                                                                     "capabilities":  [
+                                                                                          {
+                                                                                              "name":  "Mailbox",
+                                                                                              "minVersion":  "1.5"
+                                                                                          }
+                                                                                      ],
+                                                                     "formFactors":  [
+                                                                                         "desktop"
+                                                                                     ]
+                                                                 },
+                                                "id":  "runtime_2",
+                                                "type":  "general",
+                                                "code":  {
+                                                             "page":  "https://muhaiz.github.io/BTQ-Signature/taskpane.html"
+                                                         },
+                                                "lifetime":  "short",
+                                                "actions":  [
+                                                                {
+                                                                    "id":  "action_1",
+                                                                    "type":  "openPage",
+                                                                    "view":  "view_1"
+                                                                }
+                                                            ]
+                                            }
+                                        ],
+                           "ribbons":  [
+                                           {
+                                               "requirements":  {
+                                                                    "capabilities":  [
+                                                                                         {
+                                                                                             "name":  "Mailbox",
+                                                                                             "minVersion":  "1.5"
+                                                                                         }
+                                                                                     ],
+                                                                    "scopes":  [
+                                                                                   "mail"
+                                                                               ],
+                                                                    "formFactors":  [
+                                                                                        "desktop"
+                                                                                    ]
+                                                                },
+                                               "contexts":  [
+                                                                "mailCompose"
+                                                            ],
+                                               "tabs":  [
+                                                            {
+                                                                "builtInTabId":  "TabDefault",
+                                                                "groups":  [
+                                                                               {
+                                                                                   "id":  "mccsG0",
+                                                                                   "label":  "BTQ Email Signature",
+                                                                                   "controls":  [
+                                                                                                    {
+                                                                                                        "id":  "MRCS_TpBtn0",
+                                                                                                        "type":  "button",
+                                                                                                        "label":  "Signature Settings",
+                                                                                                        "icons":  [
+                                                                                                                      {
+                                                                                                                          "size":  16,
+                                                                                                                          "url":  "https://muhaiz.github.io/BTQ-Signature/assets/icon-16.png"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "size":  32,
+                                                                                                                          "url":  "https://muhaiz.github.io/BTQ-Signature/assets/icon-32.png"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "size":  80,
+                                                                                                                          "url":  "https://muhaiz.github.io/BTQ-Signature/assets/icon-80.png"
+                                                                                                                      }
+                                                                                                                  ],
+                                                                                                        "supertip":  {
+                                                                                                                         "title":  "BTQ Email Signature",
+                                                                                                                         "description":  "Sign in and verify your corporate email signature account."
+                                                                                                                     },
+                                                                                                        "actionId":  "action_1"
+                                                                                                    }
+                                                                                                ]
+                                                                               }
+                                                                           ]
+                                                            }
+                                                        ]
+                                           }
+                                       ],
+                           "autoRunEvents":  [
+                                                 {
+                                                     "requirements":  {
+                                                                          "capabilities":  [
+                                                                                               {
+                                                                                                   "name":  "Mailbox",
+                                                                                                   "minVersion":  "1.10"
+                                                                                               }
+                                                                                           ],
+                                                                          "scopes":  [
+                                                                                         "mail"
+                                                                                     ],
+                                                                          "formFactors":  [
+                                                                                              "desktop"
+                                                                                          ]
+                                                                      },
+                                                     "events":  [
+                                                                    {
+                                                                        "type":  "newMessageComposeCreated",
+                                                                        "actionId":  "onNewMessageComposeHandler"
+                                                                    }
+                                                                ]
+                                                 }
+                                             ],
+                           "alternates":  [
+                                              {
+                                                  "alternateIcons":  {
+                                                                         "icon":  {
+                                                                                      "size":  64,
+                                                                                      "url":  "https://muhaiz.github.io/BTQ-Signature/assets/icon-64.png"
+                                                                                  },
+                                                                         "highResolutionIcon":  {
+                                                                                                    "size":  64,
+                                                                                                    "url":  "https://muhaiz.github.io/BTQ-Signature/assets/icon-128.png"
+                                                                                                }
+                                                                     }
+                                              }
+                                          ],
+                           "audienceClaimUrl":  "https://muhaiz.github.io/BTQ-Signature/taskpane.html"
+                       }
+                   ]
+}
